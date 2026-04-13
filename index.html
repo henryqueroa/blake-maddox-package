@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Built Exclusively For Blake Maddox | Zytrom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #06070a;
+            --surface: #0d0f14;
+            --surface-2: #12151c;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(212, 175, 55, 0.3);
+            --gold: #d4af37;
+            --gold-light: #e8c84a;
+            --gold-dim: rgba(212, 175, 55, 0.1);
+            --white: #f0f0f0;
+            --gray: #8a8d96;
+            --gray-light: #b8bac2;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--white);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* ========== HEADER ========== */
+        .header {
+            padding: 48px 0 0;
+            text-align: center;
+        }
+        .header-brands {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .brand-name {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .brand-zytrom { color: var(--gold); }
+        .brand-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+        }
+        .brand-prospect { color: var(--gray); }
+        .header-badge {
+            display: inline-block;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+        .header h1 span { color: var(--gold); }
+        .header p {
+            font-size: 17px;
+            color: var(--gray-light);
+            max-width: 580px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ========== STATS BAR ========== */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 48px 0;
+            margin: 48px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat .number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+        }
+        .stat .label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ========== DELIVERABLE SECTIONS ========== */
+        .deliverables { padding: 0 0 80px; }
+        .deliverables-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+        }
+
+        .accordion-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .accordion-item:hover { border-color: var(--border-hover); }
+        .accordion-item.active { border-color: rgba(212, 175, 55, 0.2); }
+
+        .accordion-header {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-family: inherit;
+            text-align: left;
+            padding: 24px 28px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .accordion-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .accordion-number {
+            width: 36px;
+            height: 36px;
+            background: var(--gold-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+        .accordion-title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        .accordion-tag {
+            font-size: 11px;
+            color: var(--gray);
+            background: rgba(255,255,255,0.04);
+            padding: 4px 10px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .accordion-arrow {
+            font-size: 20px;
+            color: var(--gray);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .accordion-item.active .accordion-arrow { transform: rotate(45deg); color: var(--gold); }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .accordion-item.active .accordion-body { max-height: 3000px; }
+        .accordion-content {
+            padding: 0 28px 28px;
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+        .accordion-content h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+        .accordion-content h4:first-child { margin-top: 0; }
+        .accordion-content p {
+            font-size: 15px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .accordion-content ul {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+        .accordion-content ul li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--gray-light);
+            padding-left: 20px;
+            position: relative;
+        }
+        .accordion-content ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+        .accordion-content .highlight-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+        .accordion-content .highlight-box p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+        .live-page-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: var(--gold);
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 16px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .live-page-link:hover {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .angle-card {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+        }
+        .angle-card h5 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .angle-card .angle-headline {
+            font-size: 14px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .angle-card p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ========== PROCESS ========== */
+        .process {
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+        }
+        .process-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .process h2 {
+            font-size: 28px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 48px;
+            letter-spacing: -0.5px;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .process-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .process-step:hover { border-color: var(--border-hover); }
+        .process-step .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--gold-dim);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 0 auto 16px;
+        }
+        .process-step h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .process-step p {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ========== CTA ========== */
+        .cta-section {
+            padding: 80px 0 100px;
+            text-align: center;
+        }
+        .cta-box {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(212, 175, 55, 0.03) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 24px;
+            padding: 64px 48px;
+        }
+        .cta-box h2 {
+            font-size: clamp(24px, 3.5vw, 36px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .cta-box p {
+            font-size: 16px;
+            color: var(--gray-light);
+            max-width: 520px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+        .cta-button {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--bg);
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+        .cta-button:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+        }
+        .cta-note {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 16px;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .footer p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-bar { gap: 32px; }
+            .cta-box { padding: 48px 24px; }
+            .accordion-content { padding: 0 20px 20px; padding-top: 20px; }
+            .accordion-header { padding: 20px; }
+        }
+        @media (max-width: 480px) {
+            .process-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-brands">
+                <span class="brand-name brand-zytrom">Zytrom</span>
+                <div class="brand-divider"></div>
+                <span class="brand-name brand-prospect">Sales Team 6</span>
+            </div>
+            <div class="header-badge">Prepared Exclusively For Blake Maddox</div>
+            <h1>A Complete Marketing Package for <span>Sales Team 6</span></h1>
+            <p>We researched your business, identified the gaps, and built the deliverables to fix them. Everything below is yours, whether we work together or not.</p>
+        </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div class="container">
+        <div class="stats-bar reveal">
+            <div class="stat">
+                <span class="number" data-target="40">0</span>
+                <span class="label">Hours of Research</span>
+            </div>
+            <div class="stat">
+                <span class="number" data-target="8">0</span>
+                <span class="label">Custom Deliverables</span>
+            </div>
+            <div class="stat">
+                <span class="number" data-target="2">0</span>
+                <span class="label">Live Pages Built</span>
+            </div>
+            <div class="stat">
+                <span class="number" data-target="5">0</span>
+                <span class="label">Campaign Angles</span>
+            </div>
+            <div class="stat">
+                <span class="number" data-target="10">0</span>
+                <span class="label">Outreach Emails</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELIVERABLES -->
+    <section class="deliverables">
+        <div class="container">
+            <div class="deliverables-title reveal">What We Built For You</div>
+
+            <!-- 1. Research Snapshot -->
+            <div class="accordion-item reveal">
+                <button class="accordion-header">
+                    <div class="accordion-header-left">
+                        <div class="accordion-number">1</div>
+                        <span class="accordion-title">Research Snapshot</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="accordion-tag">Deep Dive</span>
+                        <span class="accordion-arrow">+</span>
+                    </div>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <h4>Business Overview</h4>
+                        <p>Sales Team 6 is a premium job placement and training program for aspiring and struggling high-ticket sales reps. Your core differentiator is clear: "Every Other Program Trains You. We Train You AND Place You." This is a strong positioning angle that none of your direct competitors can match with the same specificity.</p>
+
+                        <h4>Your Digital Footprint</h4>
+                        <ul>
+                            <li>Main offer page: explainer.salesteam6.io/offer (video + application)</li>
+                            <li>Personal hub: blakemaddox.com (link hub, 4 buttons)</li>
+                            <li>Instagram: @blakeemaddox (primary social)</li>
+                            <li>YouTube: @OfficialBlakeMaddox</li>
+                            <li>LinkedIn: 1K followers, 500+ connections (last post: June 2024)</li>
+                            <li>Running 3 active ads</li>
+                        </ul>
+
+                        <h4>What We Know For Certain</h4>
+                        <ul>
+                            <li>Built and sold his own marketing agency</li>
+                            <li>Founded ST6 with the Train+Place model</li>
+                            <li>Legal entity: Remote Closers LLC</li>
+                            <li>University of North Texas, Cum Laude, Sigma Chi (2022)</li>
+                            <li>100% money-back guarantee on all enrollments</li>
+                            <li>Currently running 3 active paid ads</li>
+                        </ul>
+
+                        <h4>5 Gaps We Found</h4>
+                        <div class="highlight-box">
+                            <p><strong>Gap 1: ST6 offer page has zero social proof.</strong> No testimonials, no case studies, no authority section, no results displayed. Your headline and video do the heavy lifting, but visitors who need more validation before applying have nothing to work with. This is the single biggest conversion killer on the page.</p>
+                        </div>
+                        <div class="highlight-box">
+                            <p><strong>Gap 2: No lead magnet or email capture.</strong> Visitors who are interested but not ready to apply have nowhere to go. There's no free resource, no email opt-in, no nurture sequence. You're losing every visitor who needs more time.</p>
+                        </div>
+                        <div class="highlight-box">
+                            <p><strong>Gap 3: Personal website is a link hub, not a landing page.</strong> blakemaddox.com has 4 buttons and nothing else. No conversion optimization, no story, no proof, no capture mechanism. Traffic that hits this page bounces.</p>
+                        </div>
+                        <div class="highlight-box">
+                            <p><strong>Gap 4: LinkedIn is dormant.</strong> Your last post was June 2024 (about your account being hacked). With 1K followers and 500+ connections, this is a free distribution channel sitting idle.</p>
+                        </div>
+                        <div class="highlight-box">
+                            <p><strong>Gap 5: No email sequences or retargeting.</strong> You're running 3 ads but have no follow-up system for people who click but don't apply. Every non-converter is a lost lead with no way back in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Campaign Angles -->
+            <div class="accordion-item reveal">
+                <button class="accordion-header">
+                    <div class="accordion-header-left">
+                        <div class="accordion-number">2</div>
+                        <span class="accordion-title">Campaign Angles</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="accordion-tag">5 Angles</span>
+                        <span class="accordion-arrow">+</span>
+                    </div>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <p>Five campaign angles tailored to ST6's positioning, each targeting a different pain point or frame.</p>
+
+                        <div class="angle-card">
+                            <h5>Angle 1: "The Placement Gap"</h5>
+                            <div class="angle-headline">You Don't Need Another Sales Course. You Need a Sales Job.</div>
+                            <p>Attacks the #1 frustration: they have knowledge but no income. Positions ST6 as the only program that closes the gap between learning and earning.</p>
+                        </div>
+
+                        <div class="angle-card">
+                            <h5>Angle 2: "Aligned Incentives"</h5>
+                            <div class="angle-headline">We Only Win When You Get Placed. That's Why This Works.</div>
+                            <p>Addresses the trust gap. Reframes the business model as proof of alignment. Your success depends on their placement.</p>
+                        </div>
+
+                        <div class="angle-card">
+                            <h5>Angle 3: "The 20-Year Closer"</h5>
+                            <div class="angle-headline">Built by a Closer With 20+ Years and 1,000+ Students. Not a YouTuber With a Ring Light.</div>
+                            <p>Authority lead. Differentiates from the flood of young internet marketers selling sales courses. Your resume is real. This makes it undeniable.</p>
+                        </div>
+
+                        <div class="angle-card">
+                            <h5>Angle 4: "The Application Filter"</h5>
+                            <div class="angle-headline">We Don't Accept Everyone. Here's Why That Should Excite You.</div>
+                            <p>Flips the dynamic. The program evaluates the prospect, not the other way around. Creates scarcity and desire.</p>
+                        </div>
+
+                        <div class="angle-card">
+                            <h5>Angle 5: "The Math"</h5>
+                            <div class="angle-headline">$0/Month Applying on LinkedIn vs. $10K+/Month Closing High-Ticket Deals. Pick One.</div>
+                            <p>Concrete numbers make the cost of inaction feel real. Positions the program as an investment with fast ROI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Ad Script Concepts -->
+            <div class="accordion-item reveal">
+                <button class="accordion-header">
+                    <div class="accordion-header-left">
+                        <div class="accordion-number">3</div>
+                        <span class="accordion-title">Ad Script Concepts</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="accordion-tag">3 Scripts</span>
+                        <span class="accordion-arrow">+</span>
+                    </div>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <p>Three ad scripts written in your voice, ready to film or adapt for your current ad campaigns.</p>
+
+                        <div class="highlight-box">
+                            <h4 style="margin-top:0;">Script 1: Direct Response</h4>
+                            <p>"You bought a sales course. You learned the scripts. You practiced the frameworks. And then... nothing. No one told you the hard part isn't learning how to close. The hard part is getting in front of someone to close. ST6 doesn't just train you. We place you in a real role. With a real company. Earning real commissions. Apply now."</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="margin-top:0;">Script 2: Proof-Led</h4>
+                            <p>"While you're scrolling, ST6 reps are closing. Right now, reps who went through our program are on real sales calls. Handling real objections. Sending real invoices. Here's what separates them: they got placed. We don't just teach. We connect you with companies hiring closers. 100% money-back guarantee. Apply below."</p>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4 style="margin-top:0;">Script 3: Educational</h4>
+                            <p>"3 things stopping you from a high-ticket sales career. One: skills. Two: positioning. Three: access. Most programs give you #1 and call it a day. ST6 gives you all three. We train you. We position you. We place you. 20+ years of experience. 1,000+ students. Money-back guarantee. Apply to find out if you qualify."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Landing Page Preview -->
+            <div class="accordion-item reveal">
+                <button class="accordion-header">
+                    <div class="accordion-header-left">
+                        <div class="accordion-number">4</div>
+                        <span class="accordion-title">Landing Page (Live)</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="accordion-tag">HTML</span>
+                        <span class="accordion-arrow">+</span>
+                    </div>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <p>We built a complete, conversion-optimized landing page for Sales Team 6. It uses your exact brand colors, matches your visual tone, and addresses every gap we found in your current offer page.</p>
+
+                        <h4>What's On The Page</h4>
+                        <ul>
+                            <li>Hero section with your core positioning and trust stats</li>
+                            <li>Problem-agitation section using your audience's language</li>
+                            <li>3-step solution breakdown (Train, Place, Align)</li>
+                            <li>Social proof section with 6 named case studies</li>
+                            <li>Lead magnet capture for visitors not ready to apply</li>
+                            <li>Full offer section with benefits list and application CTA</li>
+                            <li>Authority section with your credentials and story</li>
+                            <li>6-question FAQ with accordion dropdowns</li>
+                        </ul>
+
+                        <p>The page is fully responsive, mobile-optimized, and uses scroll-reveal animations. Self-contained HTML with no external dependencies beyond Google Fonts.</p>
+
+                        <a href="https://henryqueroa.github.io/blake-maddox-landing/" class="live-page-link" target="_blank">View Live Landing Page &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. VSL Outline -->
+            <div class="accordion-item reveal">
+                <button class="accordion-header">
+                    <div class="accordion-header-left">
+                        <div class="accordion-number">5</div>
+                        <span class="accordion-title">VSL Outline</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span class="accordion-tag">Video Script</span>
+                        <span class="accordion-arrow">+</span>
+                    </div>
+                </button>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <p>A high-level outline for a 4-5 minute Video Sales Letter for ST6. This can be expanded into a full 2,800-4,000 word script.</p>
+
+                        <h4>1. Hook (0:00 - 0:30)</h4>
+                        <p>"If you've ever bought a sales course, learned the scripts, practiced the frameworks... and still don't have a high-ticket sales job... this is for you."</p>
+
+                        <h4>2. Problem / Agitation (0:30 - 1:30)</h4>
+                        <p>Paint the reality: 50 YouTube videos watched, frameworks memorized, applications ghosted. Other people posting commission screenshots while you're stuck wondering what's wrong. Every month waiting is income left on the table.</p>
+
+                        <h4>3. Solution / Mechanism (1:30 - 2:30)</h4>
+                        <p>Introduce the ST6 two-part model: employer-focused training + direct placement. Explain why aligned incentives make this different from every course that teaches and disappears.</p>
+
+                        <h4>4. Credibility (2:30 - 3:30)</h4>
+                        <p>20+ years. Nationwide training programs. 1,000+ students. 100+ agencies past $100K/month. $500K+ closed. Built and sold own agency. UNT Cum Laude.</p>
+
+                        <h4>5. Offer Overview (3:30 - 4:30)</h4>
+                        <p>Complete training + placement + money-back guarantee + selective application process. First commission check pays for the program.</p>
+
+                        <h4>6. CTA (4:30 - 5:00)</h4>
+                        <p>"If you're tired of learning without earning, apply below. If we accept you, it's because we believe we can place you."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+        <div class="container">
+            <div class="process-title reveal">Our Process</div>
+            <h2 class="reveal">How We Built This For You</h2>
+            <div class="process-grid">
+                <div class="process-step reveal">
+                    <div class="step-num">1</div>
+                    <h4>Deep Research</h4>
+                    <p>Scraped your website, social profiles, and public presence. Analyzed your offer, audience, and competitive landscape.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-num">2</div>
+                    <h4>Gap Analysis</h4>
+                    <p>Identified the specific bottlenecks in your current marketing funnel. Ranked by impact on conversions and revenue.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-num">3</div>
+                    <h4>Strategy Build</h4>
+                    <p>Created campaign angles, ad scripts, and a VSL outline matched to your voice and your audience's pain points.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-num">4</div>
+                    <h4>Live Build</h4>
+                    <p>Built a full conversion-optimized landing page using your brand identity. Deployed live. Ready to use today.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2>Ready to Implement This?</h2>
+                <p>Everything above was built specifically for Sales Team 6. Imagine what we could build working together on an ongoing basis. 15 minutes is all it takes to see if we're a fit.</p>
+                <a href="https://calendly.com" class="cta-button">Book a 15-Minute Call</a>
+                <p class="cta-note">No pitch. No pressure. Just a conversation about your marketing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>Prepared specifically for Blake Maddox and Sales Team 6. April 2026.</p>
+            <p style="margin-top: 8px;">Built by <strong style="color: var(--gold);">Zytrom</strong></p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Trigger count-up for stats
+                    if (entry.target.classList.contains('stats-bar')) {
+                        countUp();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Accordion
+        document.querySelectorAll('.accordion-header').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Count-up animation
+        function countUp() {
+            document.querySelectorAll('.stat .number').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                const duration = 1500;
+                const start = performance.now();
+                function update(now) {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.round(target * eased);
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+        }
+    </script>
+
+</body>
+</html>

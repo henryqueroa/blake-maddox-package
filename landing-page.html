@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Team 6 | Get Trained. Get Placed. Get Paid.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #ffffff;
+            --green-dark: #d0d0d0;
+            --black: #090A0B;
+            --dark: #0d0e0f;
+            --gray-900: #161718;
+            --gray-800: #2a2b2d;
+            --gray-700: #3a3b3d;
+            --gray-400: #8a8b8d;
+            --gray-300: #b0b1b3;
+            --white: #ffffff;
+            --off-white: #f5f6f7;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--white);
+            background: var(--black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(9, 10, 11, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 16px 0;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0;
+            user-select: none;
+            line-height: 1;
+        }
+        .nav-logo .logo-main {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--white);
+            letter-spacing: 2px;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+        .nav-logo .logo-badge {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            line-height: 1;
+            color: var(--black);
+            background: var(--white);
+            padding: 3px 7px 3px 5px;
+            margin-left: 3px;
+            clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+            position: relative;
+        }
+        .nav-cta {
+            background: var(--green);
+            color: var(--black);
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+        /* ========== HERO ========== */
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--green);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 32px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 5.5vw, 64px);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero h1 .highlight { color: var(--green); }
+        .hero p {
+            font-size: 18px;
+            color: var(--gray-300);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-block;
+            background: var(--green);
+            color: var(--black);
+            padding: 16px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+        }
+        .hero-cta:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--white);
+        }
+        .hero-stat .label {
+            font-size: 13px;
+            color: var(--gray-400);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== SECTION STYLING ========== */
+        section { padding: 100px 0; }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .section-subtitle {
+            font-size: 17px;
+            color: var(--gray-300);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ========== PROBLEM SECTION ========== */
+        .problem { background: var(--dark); }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .problem-card {
+            background: var(--gray-900);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 32px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .problem-card:hover {
+            border-color: rgba(255, 60, 60, 0.3);
+            transform: translateY(-2px);
+        }
+        .problem-card .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 60, 60, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .problem-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+        .problem-card p {
+            font-size: 15px;
+            color: var(--gray-400);
+            line-height: 1.7;
+        }
+
+        /* ========== SOLUTION SECTION ========== */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            margin-top: 48px;
+            align-items: center;
+        }
+        .solution-steps { display: flex; flex-direction: column; gap: 24px; }
+        .solution-step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--green);
+            color: var(--black);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+        .step-content h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .step-content p {
+            font-size: 15px;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+        .solution-visual {
+            background: linear-gradient(135deg, var(--gray-900) 0%, var(--dark) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 48px 40px;
+            text-align: center;
+        }
+        .solution-visual .big-text {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+        .solution-visual .big-text span { color: var(--green); }
+        .solution-visual p {
+            font-size: 15px;
+            color: var(--gray-400);
+            line-height: 1.7;
+        }
+
+        /* ========== SOCIAL PROOF ========== */
+        .social-proof { background: var(--dark); }
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .proof-card {
+            background: var(--gray-900);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 32px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .proof-card:hover {
+            border-color: rgba(55, 202, 55, 0.3);
+            transform: translateY(-2px);
+        }
+        .proof-card .result {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+        .proof-card .name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .proof-card .niche {
+            font-size: 13px;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .proof-banner {
+            background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 48px;
+        }
+        .proof-banner .big-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--green);
+        }
+        .proof-banner p {
+            font-size: 17px;
+            color: var(--gray-300);
+            margin-top: 8px;
+        }
+
+        /* ========== LEAD MAGNET ========== */
+        .lead-magnet {
+            background: linear-gradient(180deg, var(--black) 0%, var(--dark) 100%);
+        }
+        .lead-magnet-box {
+            max-width: 640px;
+            margin: 48px auto 0;
+            background: var(--gray-900);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 48px 40px;
+            text-align: center;
+        }
+        .lead-magnet-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .lead-magnet-box p {
+            font-size: 15px;
+            color: var(--gray-400);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .lead-form {
+            display: flex;
+            gap: 12px;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+        .lead-form input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--gray-700);
+            background: var(--dark);
+            color: var(--white);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .lead-form input:focus { border-color: var(--green); }
+        .lead-form input::placeholder { color: var(--gray-400); }
+        .lead-form button {
+            padding: 14px 28px;
+            background: var(--green);
+            color: var(--black);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .lead-form button:hover { background: var(--green-dark); }
+
+        /* ========== OFFER ========== */
+        .offer { background: var(--dark); }
+        .offer-box {
+            max-width: 720px;
+            margin: 48px auto 0;
+            background: linear-gradient(135deg, var(--gray-900) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 56px 48px;
+            text-align: center;
+        }
+        .offer-box h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .offer-box .guarantee {
+            color: var(--green);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 32px;
+        }
+        .offer-list {
+            text-align: left;
+            max-width: 480px;
+            margin: 0 auto 40px;
+            list-style: none;
+        }
+        .offer-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .offer-list li::before {
+            content: '\2713';
+            color: var(--green);
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .offer-cta {
+            display: inline-block;
+            background: var(--green);
+            color: var(--black);
+            padding: 18px 48px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 17px;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+        }
+        .offer-cta:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+        .offer-box .note {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+
+        /* ========== ABOUT / AUTHORITY ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            margin-top: 48px;
+            align-items: center;
+        }
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            color: var(--gray-400);
+            text-align: center;
+            padding: 24px;
+        }
+        .about-content h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            font-size: 16px;
+            color: var(--gray-300);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .about-credentials {
+            list-style: none;
+            margin-top: 24px;
+        }
+        .about-credentials li {
+            padding: 8px 0;
+            font-size: 15px;
+            color: var(--gray-300);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-credentials li::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ========== FINAL CTA ========== */
+        .final-cta {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--black) 100%);
+            text-align: center;
+            padding: 120px 0;
+        }
+        .final-cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .final-cta h2 span { color: var(--green); }
+        .final-cta p {
+            font-size: 17px;
+            color: var(--gray-300);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* ========== FAQ ========== */
+        .faq { background: var(--dark); }
+        .faq-list {
+            max-width: 720px;
+            margin: 48px auto 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 17px;
+            font-weight: 600;
+            font-family: inherit;
+            text-align: left;
+            padding: 24px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .faq-question:hover { color: var(--green); }
+        .faq-arrow {
+            font-size: 20px;
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .faq-item.active .faq-arrow { transform: rotate(45deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            color: var(--gray-400);
+            line-height: 1.7;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+        }
+        .footer p {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+        .footer a { color: var(--gray-400); text-decoration: none; }
+        .footer a:hover { color: var(--white); }
+
+        /* ========== ANIMATIONS ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .solution-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero-stats { gap: 32px; }
+            .lead-form { flex-direction: column; }
+            .offer-box { padding: 40px 24px; }
+            .lead-magnet-box { padding: 40px 24px; }
+            section { padding: 72px 0; }
+            .hero { padding: 130px 0 72px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <span class="logo-main">SALES&nbsp;TEAM</span><span class="logo-badge">SIX</span>
+            </a>
+            <a href="#apply" class="nav-cta">Apply Now</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">For Aspiring &amp; Struggling HTS Reps Only</div>
+            <h1>Every Other Program Trains You. We Train You <span class="highlight">AND Place You.</span></h1>
+            <p>Stop collecting certificates. Start collecting commission checks. ST6 is the only high-ticket sales program that trains you on exactly what employers need, then connects you directly with companies hiring closers.</p>
+            <a href="#apply" class="hero-cta">Apply to Sales Team 6</a>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="number">Train</div>
+                    <div class="label">+ Place. The Only Model That Does Both</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">100%</div>
+                    <div class="label">Money-Back Guarantee</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">0</div>
+                    <div class="label">Job Boards Required</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">Apply</div>
+                    <div class="label">Not Everyone Gets In</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM SECTION -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-label reveal">The Problem</div>
+            <h2 class="section-title reveal">You Know How to Close. You Just Don't Have Anyone to Close.</h2>
+            <p class="section-subtitle reveal">Sound familiar?</p>
+            <div class="problem-grid">
+                <div class="problem-card reveal">
+                    <div class="icon">&#128218;</div>
+                    <h3>"I bought 3 courses and still don't have a job."</h3>
+                    <p>You've learned the frameworks. SPIN. NEPQ. Sandler. You can recite objection handling scripts in your sleep. But no one taught you how to actually get hired. Knowledge without placement is expensive entertainment.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="icon">&#128244;</div>
+                    <h3>"I keep getting ghosted by companies."</h3>
+                    <p>You've applied on LinkedIn. Sent cold DMs. Refreshed job boards daily. Either you hear nothing back, or the "high-ticket role" turns out to be a $15/hour SDR gig cold-calling plumbers.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="icon">&#128176;</div>
+                    <h3>"Every month I wait is money I'm not making."</h3>
+                    <p>You see other closers posting $10K, $15K, $20K commission screenshots. Meanwhile you're stuck wondering if you're good enough. The answer is yes. You just need access.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="icon">&#128293;</div>
+                    <h3>"I've been burned by 'gurus' before."</h3>
+                    <p>$997 for a Discord group and some Loom videos. No personalized support. No accountability. No results. Just a receipt and a sinking feeling. You're done trusting programs that profit whether you succeed or not.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="solution">
+        <div class="container">
+            <div class="section-label reveal">The ST6 Model</div>
+            <h2 class="section-title reveal">Training + Placement. That's the Whole Model.</h2>
+            <p class="section-subtitle reveal">Two steps. One outcome. You get hired.</p>
+            <div class="solution-grid">
+                <div class="solution-steps">
+                    <div class="solution-step reveal">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Employer-Focused Training</h3>
+                            <p>We don't teach generic sales theory. Our training is built around what companies hiring high-ticket closers actually need. Real scripts. Real call recordings. The exact skills that get reps placed and keep them employed.</p>
+                        </div>
+                    </div>
+                    <div class="solution-step reveal">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Direct Job Placement</h3>
+                            <p>When you're ready, we connect you directly with companies that are actively hiring closers. No job boards. No cold outreach. No guessing. We put you in front of decision makers because that's what you're paying for.</p>
+                        </div>
+                    </div>
+                    <div class="solution-step reveal">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Aligned Incentives</h3>
+                            <p>Our model only works when you get placed. If you don't succeed, we don't succeed. That's why everything we build, teach, and connect is pointed at one thing: getting you earning.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="solution-visual reveal">
+                    <div class="big-text">Other programs <span>teach</span>.<br>We <span>place</span>.</div>
+                    <p>Your first commission check can pay for the entire program. That's the math. That's the difference. That's why we back it with a 100% money-back guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="section-label reveal">ST6 vs. Everyone Else</div>
+            <h2 class="section-title reveal">What Makes This Different</h2>
+            <p class="section-subtitle reveal">Most programs stop at education. ST6 goes further.</p>
+            <div class="proof-grid">
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Training + Placement</div>
+                    <div class="name">ST6</div>
+                    <div class="niche" style="color:var(--green);">What you actually need</div>
+                </div>
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Training Only</div>
+                    <div class="name">Every Other Program</div>
+                    <div class="niche">And good luck after that</div>
+                </div>
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Direct Placement</div>
+                    <div class="name">ST6</div>
+                    <div class="niche" style="color:var(--green);">We connect you to companies hiring now</div>
+                </div>
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Job Board Hunting</div>
+                    <div class="name">Everyone Else's Method</div>
+                    <div class="niche">Ghosted on LinkedIn. Again.</div>
+                </div>
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Money-Back Guarantee</div>
+                    <div class="name">ST6</div>
+                    <div class="niche" style="color:var(--green);">We stand behind the placement</div>
+                </div>
+                <div class="proof-card reveal">
+                    <div class="result" style="font-size:20px;">Fine Print Disclaimers</div>
+                    <div class="name">Other Courses</div>
+                    <div class="niche">"Results may vary. Good luck."</div>
+                </div>
+            </div>
+            <div class="proof-banner reveal">
+                <div class="big-number" style="font-size:32px; line-height:1.3;">Only one program backs the placement with a money-back guarantee. That's not a coincidence.</div>
+                <p style="margin-top:16px;">When your business model depends on your student getting placed, you build a very different program.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEAD MAGNET -->
+    <section class="lead-magnet" id="guide">
+        <div class="container">
+            <div class="section-label reveal" style="text-align:center;">Free Resource</div>
+            <h2 class="section-title reveal" style="text-align:center;">Not Ready to Apply? Start Here.</h2>
+            <div class="lead-magnet-box reveal">
+                <h3>The High-Ticket Sales Starter Guide</h3>
+                <p>Get the exact skills checklist companies look for when hiring closers. Plus the 5 biggest mistakes aspiring reps make that kill their chances before they even get on a call. Free. No fluff.</p>
+                <form class="lead-form" onsubmit="event.preventDefault(); alert('Thank you! Check your email.');">
+                    <input type="text" name="name" placeholder="Your first name" required>
+                    <input type="email" name="email" placeholder="Your best email" required>
+                    <button type="submit">Get the Guide</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER / APPLICATION -->
+    <section class="offer" id="apply">
+        <div class="container">
+            <div class="section-label reveal" style="text-align:center;">Apply Now</div>
+            <h2 class="section-title reveal" style="text-align:center;">Ready to Stop Learning and Start Earning?</h2>
+            <div class="offer-box reveal">
+                <h3>ST6 Premium Job Placement &amp; Training</h3>
+                <div class="guarantee">100% Satisfaction - Money Back Guaranteed</div>
+                <ul class="offer-list">
+                    <li>Complete high-ticket sales training built for what employers actually need</li>
+                    <li>Real scripts, call frameworks, and objection handling built for placement</li>
+                    <li>Direct placement with companies actively hiring closers</li>
+                    <li>No job boards, no cold applying, no guessing</li>
+                    <li>Application-based enrollment, not open to everyone</li>
+                    <li>100% money-back guarantee if you're not satisfied</li>
+                </ul>
+                <a href="https://explainer.salesteam6.io/offer" class="offer-cta">Apply to Sales Team 6</a>
+                <p class="note">Application required. Not everyone is accepted.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / AUTHORITY -->
+    <section class="about">
+        <div class="container">
+            <div class="section-label reveal">About Blake</div>
+            <h2 class="section-title reveal">Built by a Closer. Not a Content Creator.</h2>
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    Blake Maddox<br><br>Founder, Sales Team 6<br><br>[Headshot placeholder]
+                </div>
+                <div class="about-content reveal">
+                    <h3>He Built It. He Sold It. Now He's Building the Program He Wished Existed.</h3>
+                    <p>Blake Maddox built and sold his own marketing agency. Not theory. Not a case study. He actually did it.</p>
+                    <p>After selling, he saw the same problem from both sides of the table. As someone who had hired closers, he knew what companies actually needed. As someone who had been in the market himself, he knew how broken the path into HTS was for most people.</p>
+                    <p>ST6 is the result. Training built around what gets people hired. Placement built around the relationships he spent years developing. A guarantee that puts his reputation on the line every time someone enrolls.</p>
+                    <ul class="about-credentials">
+                        <li>Built and sold his own marketing agency</li>
+                        <li>Founded ST6 to close the training-to-placement gap</li>
+                        <li>University of North Texas, Cum Laude, Sigma Chi</li>
+                        <li>100% money-back guarantee on every enrollment</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="reveal">Stop Studying Sales.<br><span>Start Closing Deals.</span></h2>
+            <p class="reveal">Your skills are ready. Your drive is there. The only thing missing is someone to put you in the room. That's what ST6 does. Apply today and find out if you qualify.</p>
+            <a href="#apply" class="hero-cta reveal">Apply to Sales Team 6</a>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-label reveal" style="text-align:center;">FAQ</div>
+            <h2 class="section-title reveal" style="text-align:center;">Common Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        What makes ST6 different from other sales training programs?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Other programs train you and wish you luck. ST6 trains you AND places you in a real high-ticket sales role. Our success depends on your placement, so everything we build is designed to get you hired, not just educated.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Do I need prior sales experience?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No. ST6 is built for aspiring and struggling reps. Whether you're brand new to sales or you've been grinding without results, the training starts from the fundamentals and builds to placement-ready.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        How does the money-back guarantee work?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>If you go through the program and you're not satisfied, you get your money back. ST6 stands behind the training and placement because the model only works when you succeed.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Why is there an application process?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Because we're selective about who we accept. If we don't believe we can place you, we'll tell you. The application exists to protect both sides. Our reputation depends on your results, so we only take people we're confident we can help.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        What kind of roles will I be placed in?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>High-ticket sales roles with companies that are actively hiring closers. These are remote or hybrid positions where you're selling offers in the $2K-$50K+ range and earning commission on every close.</p>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        How long does the program take?
+                        <span class="faq-arrow">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>That depends on your starting point and how fast you move through the training. Some reps get placed within weeks. Others take longer. The training is self-paced, and placement happens when you're ready.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Sales Team 6. All rights reserved. | <a href="#">Terms</a> | <a href="#">Privacy</a></p>
+            <p style="margin-top: 12px; font-size: 12px;">This site is not a part of the Facebook website or Meta Platforms, Inc. This site is not endorsed by Facebook in any way. This educational opportunity is designed to teach individuals how to get into high ticket sales.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+</html>
